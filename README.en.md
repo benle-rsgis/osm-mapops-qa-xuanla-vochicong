@@ -15,6 +15,7 @@ A hands-on project demonstrating end-to-end **OpenStreetMap (OSM)** editing, rou
 | 1 | `#194016818` | [OSM](https://www.openstreetmap.org/changeset/194016818) · [OSMCha](https://osmcha.org/changesets/194016818) | Fixed dangling road topology nodes and cleaned up invalid/redundant tags around Vo Chi Cong – Xuan La. | 0 / 10 / 0 |
 | 2 | `#194021263` | [OSM](https://www.openstreetmap.org/changeset/194021263) · [OSMCha](https://osmcha.org/changesets/194021263) | Standardized `lanes`, `surface`, and `oneway` tags on completed road axes in Ngoai Giao Doan. | 0 / 20 / 0 |
 | 3 | `#194032968` | [OSM](https://www.openstreetmap.org/changeset/194032968) · [OSMCha](https://osmcha.org/changesets/194032968) | Added missing `no_left_turn` restrictions (except buses and two-wheelers) on both directions of the `primary` outer lanes, removed a conflicting `motorcar=no` tag, split the right-turn diverge node, and fixed `turn:lanes`. | 3 / 10 / 0 |
+<p align="center"><img src="osmcha_changesets.png" alt="OSMCha Summary" width="420"></p>
 
 ## 2. Three-Layer QA/QC Workflow
 
