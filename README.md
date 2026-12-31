@@ -5,8 +5,8 @@
 Dự án thực hành quy trình biên tập, chuẩn hóa thuộc tính định tuyến và kiểm soát chất lượng (QA/QC) dữ liệu bản đồ **OpenStreetMap (OSM)** sử dụng **JOSM**, **Mapillary**, **Esri World Imagery** và **OSMCha** tại khu vực nút giao Võ Chí Công – Xuân La và Khu đô thị Ngoại Giao Đoàn (Hà Nội).
 
 - **Tài khoản đóng góp OSM:** [LeVanBen_GIS](https://www.openstreetmap.org/user/LeVanBen_GIS)
-- **Ngày thực hiện:** 30/12/2026
-- **Tổng hợp khối lượng thay đổi:** 3 changesets | 3 tạo mới | 40 chỉnh sửa | 0 xóa
+- **Ngày thực hiện:** 30–31/12/2026
+- **Tổng hợp khối lượng thay đổi:** 4 changesets | 5 tạo mới | 44 chỉnh sửa | 0 xóa
 
 ## 1. Danh mục Changeset đã kiểm chứng
 
@@ -17,7 +17,7 @@ Dự án thực hành quy trình biên tập, chuẩn hóa thuộc tính định
 | 3 | `#194032968` | [OSM](https://www.openstreetmap.org/changeset/194032968) · [OSMCha](https://osmcha.org/changesets/194032968) | Bổ sung `no_left_turn` (ngoại lệ xe buýt và xe 2 bánh) trên cả 2 chiều nhánh `primary`, gỡ thẻ `motorcar=no` xung đột với `maxspeed:motorcar=60`, tách nút rẽ phải và chuẩn hóa `turn:lanes`. | 3 / 10 / 0 |
 | 4 | `#194063759` | [OSM](https://www.openstreetmap.org/changeset/194063759) · [OSMCha](https://osmcha.org/changesets/194063759) | Sửa lỗi phình `lanes=5` trên `way/980632900` và `trunk_link`, gỡ xung đột `motorcar=no` / `maxspeed:motorcar=60`, thêm `turn:lanes` nhánh `trunk` và bổ sung 2 quan hệ `no_left_turn` (ngoại lệ xe buýt và xe 2 bánh) tại nút giao Võ Chí Công – Nguyễn Hoàng Tôn. | 2 / 4 / 0 |
 <p align="center">
-  <img src="osmcha_changesets.png" alt="Tổng hợp 3 changeset trên OSMCha" width="420">
+  <img src="images/osmcha_changesets.png" alt="Tổng hợp 3 changeset trên OSMCha" width="420">
 </p>
 
 ## 2. Quy trình QA/QC 3 lớp áp dụng
