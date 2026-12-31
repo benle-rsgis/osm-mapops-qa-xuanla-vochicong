@@ -35,6 +35,7 @@ HIGHWAY_REGEX = (
     "^(trunk|trunk_link|primary|primary_link|secondary|secondary_link|"
     "tertiary|tertiary_link|residential|unclassified|service)$"
 )
+CONTEXT_HIGHWAYS = {"construction", "proposed"}
 MAJOR_HIGHWAYS = {
     "trunk",
     "trunk_link",
@@ -75,8 +76,10 @@ def build_query(bbox: tuple[float, float, float, float]) -> str:
     south, west, north, east = bbox
     return f"""[out:json][timeout:60];
 way["highway"~"{HIGHWAY_REGEX}"]({south},{west},{north},{east})->.roads;
+way["highway"~"^(construction|proposed)$"]({south},{west},{north},{east})->.context_ways;
 (
   .roads;
+  .context_ways;
   node(w.roads)["noexit"="yes"];
   relation["type"="restriction"]({south},{west},{north},{east});
 );
@@ -199,6 +202,8 @@ def run_qa(
     for w in ways:
         wid = int(w["id"])
         tags = w.get("tags", {})
+        if tags.get("highway") in CONTEXT_HIGHWAYS:
+            continue
         coords = [(pt["lon"], pt["lat"]) for pt in w["geometry"]]
         if len(coords) < 2:
             continue
