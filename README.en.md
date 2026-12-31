@@ -2,7 +2,7 @@
 
 # OpenStreetMap Map Ops & QA/QC — Xuan La – Vo Chi Cong – Ngoai Giao Doan, Hanoi
 
-A hands-on project demonstrating end-to-end **OpenStreetMap (OSM)** editing, routing attribute standardization, and quality assurance (QA/QC) using **JOSM**, **Mapillary**, **Esri World Imagery**, and **OSMCha**. The study area covers the Vo Chi Cong – Xuan La intersection and Ngoai Giao Doan Urban Area (Hanoi, Vietnam).
+A hands-on project demonstrating end-to-end **OpenStreetMap (OSM)** editing, routing attribute standardization, and automated quality assurance (QA/QC) using **JOSM**, **Mapillary**, **Esri World Imagery**, **OSMCha**, **Python (Overpass/GeoPandas)**, **PostGIS**, and **QGIS**. The study area covers the Vo Chi Cong – Xuan La – Nguyen Hoang Ton corridor and Ngoai Giao Doan Urban Area (Hanoi, Vietnam).
 
 - **OSM Contributor:** [LeVanBen_GIS](https://www.openstreetmap.org/user/LeVanBen_GIS)
 - **Date:** December 30–31, 2026
@@ -16,8 +16,9 @@ A hands-on project demonstrating end-to-end **OpenStreetMap (OSM)** editing, rou
 | 2 | `#194021263` | [OSM](https://www.openstreetmap.org/changeset/194021263) · [OSMCha](https://osmcha.org/changesets/194021263) | Standardized `lanes`, `surface`, and `oneway` tags on completed road axes in Ngoai Giao Doan. | 0 / 20 / 0 |
 | 3 | `#194032968` | [OSM](https://www.openstreetmap.org/changeset/194032968) · [OSMCha](https://osmcha.org/changesets/194032968) | Added missing `no_left_turn` restrictions (except buses and two-wheelers) on both directions of the `primary` outer lanes, removed a conflicting `motorcar=no` tag, split the right-turn diverge node, and fixed `turn:lanes`. | 3 / 10 / 0 |
 | 4 | `#194063759` | [OSM](https://www.openstreetmap.org/changeset/194063759) · [OSMCha](https://osmcha.org/changesets/194063759) | Fixed misplaced `lanes=5` on `way/980632900` and `trunk_link`, resolved `motorcar=no` / `maxspeed:motorcar=60` conflict, added `turn:lanes` on the `trunk` branch, and added 2 missing `no_left_turn` relations (except buses and two-wheelers) at Vo Chi Cong – Nguyen Hoang Ton. | 2 / 4 / 0 |
+
 <p align="center">
-  <img src="images/osmcha_changesets.png" alt="Tổng hợp 3 changeset trên OSMCha" width="420">
+  <img src="images/osmcha_changesets.png" alt="Summary of 4 verified changesets on OSMCha" width="420">
 </p>
 
 ## 2. Three-Layer QA/QC Workflow

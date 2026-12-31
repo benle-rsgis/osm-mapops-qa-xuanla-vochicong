@@ -1,4 +1,4 @@
--- Automated QA/QC rules in PostgreSQL/PostGIS for Xuan La - Vo Chi Cong - Ngoai Giao Doan.
+-- Automated QA/QC rules in PostgreSQL/PostGIS for Xuan La - Vo Chi Cong - Nguyen Hoang Ton - Ngoai Giao Doan.
 -- Expected tables (imported from outputs/osm_data.gpkg via ogr2ogr):
 --   public.osm_roads         (geom in EPSG:4326)
 --   public.osm_restrictions  (geom in EPSG:4326)
@@ -64,10 +64,13 @@ SELECT
     ),
     ST_LineInterpolatePoint(ST_LineMerge(r.geom), 0.5)
 FROM public.osm_roads r
-WHERE (r.motorcar = 'no'   AND NULLIF(TRIM(r.maxspeed_motorcar), '')   IS NOT NULL)
-   OR (r.motorcycle = 'no' AND NULLIF(TRIM(r.maxspeed_motorcycle), '') IS NOT NULL)
-   OR (r.hgv = 'no'        AND NULLIF(TRIM(r.maxspeed_hgv), '')        IS NOT NULL)
-   OR (r.bicycle = 'no'    AND NULLIF(TRIM(r.maxspeed_bicycle), '')    IS NOT NULL)
+WHERE COALESCE(r.highway, '') NOT IN ('construction', 'proposed')
+  AND (
+       (r.motorcar = 'no'   AND NULLIF(TRIM(r.maxspeed_motorcar), '')   IS NOT NULL)
+    OR (r.motorcycle = 'no' AND NULLIF(TRIM(r.maxspeed_motorcycle), '') IS NOT NULL)
+    OR (r.hgv = 'no'        AND NULLIF(TRIM(r.maxspeed_hgv), '')        IS NOT NULL)
+    OR (r.bicycle = 'no'    AND NULLIF(TRIM(r.maxspeed_bicycle), '')    IS NOT NULL)
+  )
 
 UNION ALL
 
@@ -84,7 +87,8 @@ SELECT
         || ' slots) vs lanes=' || r.lanes,
     ST_LineInterpolatePoint(ST_LineMerge(r.geom), 0.5)
 FROM public.osm_roads r
-WHERE r.oneway IN ('yes', '-1', '1', 'true')
+WHERE COALESCE(r.highway, '') NOT IN ('construction', 'proposed')
+  AND r.oneway IN ('yes', '-1', '1', 'true')
   AND NULLIF(TRIM(r.turn_lanes), '') IS NOT NULL
   AND TRIM(r.lanes) ~ '^[0-9]+$'
   AND array_length(string_to_array(r.turn_lanes, '|'), 1) <> TRIM(r.lanes)::integer
@@ -102,7 +106,8 @@ SELECT
     'Non-oneway road uses turn:lanes instead of :forward/:backward',
     ST_LineInterpolatePoint(ST_LineMerge(r.geom), 0.5)
 FROM public.osm_roads r
-WHERE COALESCE(r.oneway, '') NOT IN ('yes', '-1', '1', 'true')
+WHERE COALESCE(r.highway, '') NOT IN ('construction', 'proposed')
+  AND COALESCE(r.oneway, '') NOT IN ('yes', '-1', '1', 'true')
   AND NULLIF(TRIM(r.turn_lanes), '') IS NOT NULL
 
 UNION ALL
@@ -118,7 +123,8 @@ SELECT
     'turn:lanes:forward (' || r.turn_lanes_forward || ') vs lanes:forward=' || r.lanes_forward,
     ST_LineInterpolatePoint(ST_LineMerge(r.geom), 0.5)
 FROM public.osm_roads r
-WHERE NULLIF(TRIM(r.turn_lanes_forward), '') IS NOT NULL
+WHERE COALESCE(r.highway, '') NOT IN ('construction', 'proposed')
+  AND NULLIF(TRIM(r.turn_lanes_forward), '') IS NOT NULL
   AND TRIM(r.lanes_forward) ~ '^[0-9]+$'
   AND array_length(string_to_array(r.turn_lanes_forward, '|'), 1) <> TRIM(r.lanes_forward)::integer
 
@@ -134,13 +140,16 @@ SELECT
     'turn:lanes:backward (' || r.turn_lanes_backward || ') vs lanes:backward=' || r.lanes_backward,
     ST_LineInterpolatePoint(ST_LineMerge(r.geom), 0.5)
 FROM public.osm_roads r
-WHERE NULLIF(TRIM(r.turn_lanes_backward), '') IS NOT NULL
+WHERE COALESCE(r.highway, '') NOT IN ('construction', 'proposed')
+  AND NULLIF(TRIM(r.turn_lanes_backward), '') IS NOT NULL
   AND TRIM(r.lanes_backward) ~ '^[0-9]+$'
   AND array_length(string_to_array(r.turn_lanes_backward, '|'), 1) <> TRIM(r.lanes_backward)::integer
 
 UNION ALL
 
--- 4. Spatial dangling endpoints on major roads inside inner bbox (0.5 m tolerance in EPSG:32648)
+-- 4. Spatial dangling endpoints on active major roads inside inner bbox (0.5 m tolerance in EPSG:32648).
+-- Note: Inner NOT EXISTS intentionally checks all rows in public.osm_roads so any loaded
+-- highway IN ('construction', 'proposed') segments act as connectivity context (preventing false positives).
 SELECT
     'DANGLING_ENDPOINT',
     'warning',
