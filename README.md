@@ -15,7 +15,7 @@ Dự án thực hành quy trình biên tập, chuẩn hóa thuộc tính định
 | 1 | `#194016818` | [OSM](https://www.openstreetmap.org/changeset/194016818) · [OSMCha](https://osmcha.org/changesets/194016818) | Vá lỗi đứt nút đồ thị (dangling topology nodes) và dọn thẻ sai/thừa quanh nút giao Võ Chí Công – Xuân La. | 0 / 10 / 0 |
 | 2 | `#194021263` | [OSM](https://www.openstreetmap.org/changeset/194021263) · [OSMCha](https://osmcha.org/changesets/194021263) | Chuẩn hóa thuộc tính `lanes`, `surface`, `oneway` trên các trục đường đã hoàn thiện tại Ngoại Giao Đoàn. | 0 / 20 / 0 |
 | 3 | `#194032968` | [OSM](https://www.openstreetmap.org/changeset/194032968) · [OSMCha](https://osmcha.org/changesets/194032968) | Bổ sung `no_left_turn` (ngoại lệ xe buýt và xe 2 bánh) trên cả 2 chiều nhánh `primary`, gỡ thẻ `motorcar=no` xung đột với `maxspeed:motorcar=60`, tách nút rẽ phải và chuẩn hóa `turn:lanes`. | 3 / 10 / 0 |
-| 4 | [`#194063759`](https://www.openstreetmap.org/changeset/194063759) | Võ Chí Công – Nguyễn Hoàng Tôn | Sửa lệch `lanes=5`, gỡ xung đột `motorcar=no`/`maxspeed`, thêm `turn:lanes` nhánh `trunk` và 2 quan hệ `no_left_turn` (`+2 / ~4 / -0`) |
+| 4 | `#194063759` | [OSM](https://www.openstreetmap.org/changeset/194063759) · [OSMCha](https://osmcha.org/changesets/194063759) | Sửa lỗi phình `lanes=5` trên `way/980632900` và `trunk_link`, gỡ xung đột `motorcar=no` / `maxspeed:motorcar=60`, thêm `turn:lanes` nhánh `trunk` và bổ sung 2 quan hệ `no_left_turn` (ngoại lệ xe buýt và xe 2 bánh) tại nút giao Võ Chí Công – Nguyễn Hoàng Tôn. | 2 / 4 / 0 |
 <p align="center">
   <img src="osmcha_changesets.png" alt="Tổng hợp 3 changeset trên OSMCha" width="420">
 </p>
