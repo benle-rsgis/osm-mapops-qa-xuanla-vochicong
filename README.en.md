@@ -7,6 +7,7 @@ A hands-on project demonstrating end-to-end **OpenStreetMap (OSM)** editing, rou
 - **OSM Contributor:** [LeVanBen_GIS](https://www.openstreetmap.org/user/LeVanBen_GIS)
 - **Date:** December 30–31, 2026
 - **Total Scope:** 4 changesets | 5 created | 44 modified | 0 deleted
+> **Phase 2 — Engine-Level Validation:** To see how these OSM edits and turn restrictions behave inside a live routing & map-matching engine (Dockerized Valhalla + Meili HMM), check out the companion repository: [`valhalla-routing-mapmatch-hanoi`](https://github.com/benle-rsgis/valhalla-routing-mapmatch-hanoi).
 
 ## 1. Verified Changeset Log
 
