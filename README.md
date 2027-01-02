@@ -7,7 +7,8 @@ Dự án thực hành quy trình biên tập, chuẩn hóa thuộc tính định
 - **Tài khoản đóng góp OSM:** [LeVanBen_GIS](https://www.openstreetmap.org/user/LeVanBen_GIS)
 - **Ngày thực hiện:** 30–31/12/2026
 - **Tổng hợp khối lượng thay đổi:** 4 changesets | 5 tạo mới | 44 chỉnh sửa | 0 xóa
-
+> **Giai đoạn 2 — Kiểm thử trên Routing Engine (Valhalla):** Để xem các chỉnh sửa OSM và luật cấm rẽ trên vận hành thực tế trong bộ định tuyến đa phương tiện và khớp tuyến GPS (HMM Map-Matching `Meili`), xem repo tiếp nối: [`valhalla-routing-mapmatch-hanoi`](https://github.com/benle-rsgis/valhalla-routing-mapmatch-hanoi).
+> 
 ## 1. Danh mục Changeset đã kiểm chứng
 
 | STT | Changeset | Liên kết kiểm tra | Nội dung kỹ thuật | Tạo / Sửa / Xóa |
@@ -80,3 +81,4 @@ Bên cạnh quy trình biên tập thủ công trên JOSM, dự án bổ sung pi
 - **Biên tập & Kiểm lỗi thủ công:** JOSM (Map Paint Style: *Lane and road attributes*), JOSM Validator, OSMCha.
 - **Tự động hóa QA/QC & Trực quan hóa:** Python 3 (`Overpass API`, `GeoPandas`, `Shapely`, `Pandas`), PostGIS SQL (`scripts/postgis_qa_rules.sql`), QGIS (`GeoPackage`).
 - **Tham chiếu thực địa:** Ảnh thực địa Mapillary, ảnh vệ tinh Esri World Imagery, khảo sát thực địa các nút giao Võ Chí Công – Xuân La, Võ Chí Công – Nguyễn Hoàng Tôn và KĐT Ngoại Giao Đoàn.
+- 
