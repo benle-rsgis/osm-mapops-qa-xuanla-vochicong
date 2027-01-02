@@ -81,3 +81,11 @@ Alongside manual editing in JOSM, this repository includes an automated Python E
 - **Manual Editing & Validation:** JOSM (Map Paint Style: *Lane and road attributes*), JOSM Validator, OSMCha.
 - **Automated QA/QC & Visualization:** Python 3 (`Overpass API`, `GeoPandas`, `Shapely`, `Pandas`), PostGIS SQL (`scripts/postgis_qa_rules.sql`), QGIS (`GeoPackage`).
 - **Field References:** Mapillary street-level imagery, Esri World Imagery, and on-site surveys across Vo Chi Cong – Xuan La, Vo Chi Cong – Nguyen Hoang Ton, and Ngoai Giao Doan.
+```
+
+---
+
+## Author
+
+**Le Van Ben (Ben Le)** — GIS & Map Operations / OSM QA/QC
+GitHub: [@benle-rsgis](https://github.com/benle-rsgis) | OSM: `LeVanBen_GIS` | Email: `benle.rsgis@gmail.com`
