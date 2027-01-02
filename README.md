@@ -81,11 +81,10 @@ Bên cạnh quy trình biên tập thủ công trên JOSM, dự án bổ sung pi
 - **Biên tập & Kiểm lỗi thủ công:** JOSM (Map Paint Style: *Lane and road attributes*), JOSM Validator, OSMCha.
 - **Tự động hóa QA/QC & Trực quan hóa:** Python 3 (`Overpass API`, `GeoPandas`, `Shapely`, `Pandas`), PostGIS SQL (`scripts/postgis_qa_rules.sql`), QGIS (`GeoPackage`).
 - **Tham chiếu thực địa:** Ảnh thực địa Mapillary, ảnh vệ tinh Esri World Imagery, khảo sát thực địa các nút giao Võ Chí Công – Xuân La, Võ Chí Công – Nguyễn Hoàng Tôn và KĐT Ngoại Giao Đoàn.
-~~~
 
 ---
 
 ## Tác giả
 
-**Lê Văn Bền (Ben Le)** — GIS & Map Operations / OSM QA/QC
-GitHub: [@benle-rsgis](https://github.com/benle-rsgis) | OSM: `LeVanBen_GIS` | Email: `benle.rsgis@gmail.com`
+**Lê Văn Bền (Ben Le)** — GIS & Map Operations / OSM QA/QC<br>
+GitHub: [@benle-rsgis](https://github.com/benle-rsgis) | OSM: [`LeVanBen_GIS`](https://www.openstreetmap.org/user/LeVanBen_GIS) | Email: `benle.rsgis@gmail.com`
